@@ -1,7 +1,12 @@
-import React from 'react'
+import { isAuthenticated } from "@/lib/actions/auth.action";
+import { redirect } from "next/navigation";
+import React from "react";
 
-const AuthLayout = ({children}:{children:React.ReactNode}) => {
-  return <div className="auth-layout" >{children}</div>;
-}
+const AuthLayout = async ({ children }: { children: React.ReactNode }) => {
+  const isUserAutenticated = await isAuthenticated();
 
-export default AuthLayout
+  if (isUserAutenticated) redirect("/");
+  return <div className="auth-layout">{children}</div>;
+};
+
+export default AuthLayout;
